@@ -1,0 +1,298 @@
+{
+  "run_id": "cdee651b-e8bb-405f-80ae-9a144bcfb10b",
+  "model": "gpt-4o-mini",
+  "provider_mode": "simulated",
+  "baseline_overall_accuracy": 0.6667,
+  "sliding_window_accuracy_at_max": 1.0,
+  "map_reduce_accuracy_at_max": 1.0,
+  "results": [
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.05,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.5,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.95,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.05,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.5,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.95,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.05,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": true
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.5,
+      "strategy": "baseline",
+      "retrieval_success": false,
+      "accuracy": 0.0,
+      "truncated": true
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.95,
+      "strategy": "baseline",
+      "retrieval_success": false,
+      "accuracy": 0.0,
+      "truncated": true
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.05,
+      "strategy": "baseline",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": true
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.5,
+      "strategy": "baseline",
+      "retrieval_success": false,
+      "accuracy": 0.0,
+      "truncated": true
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.95,
+      "strategy": "baseline",
+      "retrieval_success": false,
+      "accuracy": 0.0,
+      "truncated": true
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.05,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.5,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.95,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.05,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.5,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.95,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.05,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.5,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.95,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.05,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.5,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.95,
+      "strategy": "sliding_window",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.05,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.5,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 2000,
+      "needle_position": 0.95,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.05,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.5,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 8000,
+      "needle_position": 0.95,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.05,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.5,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 32000,
+      "needle_position": 0.95,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.05,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.5,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    },
+    {
+      "document_tokens": 100000,
+      "needle_position": 0.95,
+      "strategy": "map_reduce",
+      "retrieval_success": true,
+      "accuracy": 1.0,
+      "truncated": false
+    }
+  ]
+}

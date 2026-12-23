@@ -1,0 +1,14 @@
+{
+  "run_id": "1b43bdc7-3503-4e70-9cf9-8cbd37e26e90",
+  "provider_mode": "simulated",
+  "workload_size": 100,
+  "hits": 78,
+  "misses": 22,
+  "hit_rate_pct": 78.0,
+  "baseline_cost_usd": 0.02041,
+  "optimised_cost_usd": 0.001366,
+  "savings_pct": 93.31,
+  "baseline_accuracy": 1.0,
+  "optimised_accuracy": 1.0,
+  "semantic_false_hits": 0
+}

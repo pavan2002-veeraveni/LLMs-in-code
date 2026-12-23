@@ -1,0 +1,196 @@
+{
+  "run_id": "f7451ed4-fd10-476a-855a-99f0ff10c4ed",
+  "model": "gpt-4o-mini",
+  "provider_mode": "simulated",
+  "mean_error_pct": 1.48,
+  "total_actual_cost_usd": 0.000632,
+  "rows": [
+    {
+      "prompt_label": "01_short_greeting",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 35,
+      "actual_tokens": 36,
+      "output_tokens": 26,
+      "error_pct": 2.78,
+      "actual_cost_usd": 2.1e-05
+    },
+    {
+      "prompt_label": "02_arithmetic",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 37,
+      "actual_tokens": 37,
+      "output_tokens": 28,
+      "error_pct": 0.0,
+      "actual_cost_usd": 2.235e-05
+    },
+    {
+      "prompt_label": "03_json_schema",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 44,
+      "actual_tokens": 43,
+      "output_tokens": 35,
+      "error_pct": 2.33,
+      "actual_cost_usd": 2.745e-05
+    },
+    {
+      "prompt_label": "04_python_function",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 49,
+      "actual_tokens": 49,
+      "output_tokens": 40,
+      "error_pct": 0.0,
+      "actual_cost_usd": 3.135e-05
+    },
+    {
+      "prompt_label": "05_sql_query",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 49,
+      "actual_tokens": 48,
+      "output_tokens": 40,
+      "error_pct": 2.08,
+      "actual_cost_usd": 3.12e-05
+    },
+    {
+      "prompt_label": "06_unicode_multilingual",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 50,
+      "actual_tokens": 49,
+      "output_tokens": 41,
+      "error_pct": 2.04,
+      "actual_cost_usd": 3.195e-05
+    },
+    {
+      "prompt_label": "07_code_review",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 60,
+      "actual_tokens": 60,
+      "output_tokens": 28,
+      "error_pct": 0.0,
+      "actual_cost_usd": 2.58e-05
+    },
+    {
+      "prompt_label": "08_regex_pattern",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 52,
+      "actual_tokens": 52,
+      "output_tokens": 43,
+      "error_pct": 0.0,
+      "actual_cost_usd": 3.36e-05
+    },
+    {
+      "prompt_label": "09_docker_healthcheck",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 53,
+      "actual_tokens": 54,
+      "output_tokens": 44,
+      "error_pct": 1.85,
+      "actual_cost_usd": 3.45e-05
+    },
+    {
+      "prompt_label": "10_redis_keying",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 50,
+      "actual_tokens": 49,
+      "output_tokens": 28,
+      "error_pct": 2.04,
+      "actual_cost_usd": 2.415e-05
+    },
+    {
+      "prompt_label": "11_system_framing",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 59,
+      "actual_tokens": 59,
+      "output_tokens": 43,
+      "error_pct": 0.0,
+      "actual_cost_usd": 3.465e-05
+    },
+    {
+      "prompt_label": "12_long_bullet_list",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 53,
+      "actual_tokens": 54,
+      "output_tokens": 44,
+      "error_pct": 1.85,
+      "actual_cost_usd": 3.45e-05
+    },
+    {
+      "prompt_label": "13_markdown_table",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 59,
+      "actual_tokens": 60,
+      "output_tokens": 50,
+      "error_pct": 1.67,
+      "actual_cost_usd": 3.9e-05
+    },
+    {
+      "prompt_label": "14_async_concurrency",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 49,
+      "actual_tokens": 50,
+      "output_tokens": 40,
+      "error_pct": 2.0,
+      "actual_cost_usd": 3.15e-05
+    },
+    {
+      "prompt_label": "15_sliding_window",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 46,
+      "actual_tokens": 45,
+      "output_tokens": 37,
+      "error_pct": 2.22,
+      "actual_cost_usd": 2.895e-05
+    },
+    {
+      "prompt_label": "16_alembic_migration",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 52,
+      "actual_tokens": 51,
+      "output_tokens": 43,
+      "error_pct": 1.96,
+      "actual_cost_usd": 3.345e-05
+    },
+    {
+      "prompt_label": "17_security_upload",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 51,
+      "actual_tokens": 52,
+      "output_tokens": 42,
+      "error_pct": 1.92,
+      "actual_cost_usd": 3.3e-05
+    },
+    {
+      "prompt_label": "18_rate_limiting",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 51,
+      "actual_tokens": 50,
+      "output_tokens": 42,
+      "error_pct": 2.0,
+      "actual_cost_usd": 3.27e-05
+    },
+    {
+      "prompt_label": "19_semantic_cache_risk",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 55,
+      "actual_tokens": 56,
+      "output_tokens": 46,
+      "error_pct": 1.79,
+      "actual_cost_usd": 3.6e-05
+    },
+    {
+      "prompt_label": "20_dense_code_payload",
+      "model_name": "gpt-4o-mini",
+      "predicted_tokens": 96,
+      "actual_tokens": 97,
+      "output_tokens": 51,
+      "error_pct": 1.03,
+      "actual_cost_usd": 4.515e-05
+    }
+  ],
+  "topic3_recomputed": {
+    "total_calls": 120,
+    "total_input_tokens": 15600,
+    "total_output_tokens": 2645,
+    "recomputed_cost_usd": 0.003927,
+    "note": "Recomputed from actual SamplingResult prompt/completion tokens in database"
+  }
+}

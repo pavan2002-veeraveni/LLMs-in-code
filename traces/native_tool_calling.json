@@ -1,0 +1,63 @@
+{
+  "goal": "Get the weather in Chennai and convert 250 USD into INR.",
+  "model": "gpt-4o-mini",
+  "provider_mode": "simulated",
+  "rounds_used": 2,
+  "parallel_batch_detected": true,
+  "events": [
+    {
+      "round": 1,
+      "type": "assistant_tool_calls",
+      "parallel": true,
+      "tool_calls": [
+        {
+          "id": "call_04a4f61be85d",
+          "name": "get_weather",
+          "arguments": "{\"city\": \"Chennai\"}"
+        },
+        {
+          "id": "call_6de506c012e2",
+          "name": "fx",
+          "arguments": "{\"amount\": 250.0, \"frm\": \"USD\", \"to\": \"INR\"}"
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "type": "tool_result",
+      "tool_call_id": "call_04a4f61be85d",
+      "tool_name": "get_weather",
+      "status": "success",
+      "result": {
+        "city": "Chennai",
+        "c": 31,
+        "cond": "partly cloudy",
+        "provider": "mock_offline_weather"
+      },
+      "duration_ms": 1.941
+    },
+    {
+      "round": 1,
+      "type": "tool_result",
+      "tool_call_id": "call_6de506c012e2",
+      "tool_name": "fx",
+      "status": "success",
+      "result": {
+        "amount": 250.0,
+        "frm": "USD",
+        "to": "INR",
+        "rate": 83.2,
+        "result": 20800.0,
+        "provider": "mock_offline_fx"
+      },
+      "duration_ms": 1.438
+    },
+    {
+      "round": 2,
+      "type": "assistant_final",
+      "content": "Weather in Chennai: 31\u00b0C, partly cloudy (mock provider). Currency conversion: 250.0 USD = 20800.0 INR (rate 83.2, mock provider)."
+    }
+  ],
+  "final_answer": "Weather in Chennai: 31\u00b0C, partly cloudy (mock provider). Currency conversion: 250.0 USD = 20800.0 INR (rate 83.2, mock provider).",
+  "run_id": "a946f461-af8c-4321-849b-21a306fb9b8b"
+}
