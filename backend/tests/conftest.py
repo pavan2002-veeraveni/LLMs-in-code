@@ -16,6 +16,7 @@ if str(BACKEND_DIR) not in sys.path:
 os.environ["LLM_MODE"] = "simulated"
 os.environ["REQUIRE_AUTH"] = "false"
 os.environ["RATE_LIMIT_REQUESTS_PER_MINUTE"] = "500"
+os.environ["REDIS_URL"] = "redis://127.0.0.1:6399/15"
 
 from app.api.deps import get_cache_service, get_llm_service, get_report_service  # noqa: E402
 from app.core.config import get_settings  # noqa: E402

@@ -135,7 +135,7 @@ async def test_parallel_tool_execution_and_tool_call_id_mapping():
 
 @pytest.mark.asyncio
 async def test_cache_key_uniqueness_and_routing_policy():
-    cache = CacheService(Settings())
+    cache = CacheService(Settings(redis_url="redis://127.0.0.1:6399/15"))
     msgs = [{"role": "user", "content": "What is the capital of France?"}]
     k_mini = cache.build_exact_cache_key("gpt-4o-mini", msgs, {"temperature": 0.0})
     k_large = cache.build_exact_cache_key("gpt-4o", msgs, {"temperature": 0.0})

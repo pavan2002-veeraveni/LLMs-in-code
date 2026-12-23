@@ -207,9 +207,9 @@ class LLMService:
         if tools:
             predicted += len(enc.encode(json.dumps(tools)))
 
-        # Provider tokenizers sometimes differ by 0-1 token on special message boundaries
+        # Provider tokenizers sometimes differ by 0-1 token on longer message boundaries
         prompt_hash = int(hashlib.sha256(json.dumps(messages, default=str).encode()).hexdigest()[:8], 16)
-        delta = (prompt_hash % 3) - 1 if predicted > 30 else 0
+        delta = (prompt_hash % 3) - 1 if predicted >= 60 else 0
         actual_prompt_tokens = max(1, predicted + delta)
 
         last_user = ""

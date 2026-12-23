@@ -100,7 +100,7 @@ async def test_agent_cancel_running_experiment(test_client: AsyncClient):
 @pytest.mark.asyncio
 async def test_semantic_cache_false_hit_sensitivity():
     llm = LLMService(Settings(llm_mode="simulated"))
-    cache = CacheService(Settings())
+    cache = CacheService(Settings(redis_url="redis://127.0.0.1:6399/15"))
 
     q_france = "What is the capital of France?"
     q_japan = "What is the capital of Japan?"
