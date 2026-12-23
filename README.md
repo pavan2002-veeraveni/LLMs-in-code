@@ -1,5 +1,11 @@
 # Agentic LLM Engineering & Optimisation Platform (Topic 6)
 
+[![CI](https://github.com/pavan2002-veeraveni/LLMs-in-code/actions/workflows/ci.yml/badge.svg)](https://github.com/pavan2002-veeraveni/LLMs-in-code/actions/workflows/ci.yml)
+
+**Live Production Deployment**: https://llms-in-code.vercel.app  
+**Interactive API Docs**: https://llms-in-code.vercel.app/docs  
+**Repository**: https://github.com/pavan2002-veeraveni/LLMs-in-code
+
 ## 1. Project Overview
 
 A full-stack Agentic LLM Engineering Platform built for **Topic 6 — LLMs in Code**. The platform measures and optimises five core LLM engineering capabilities using a decoupled React dashboard, a FastAPI backend, a Supervisor + 5-Agent orchestration layer, PostgreSQL persistence (12-table ERD), and Redis caching:

@@ -116,3 +116,24 @@ async def test_semantic_cache_false_hit_sensitivity():
     loose_match = cache.search_semantic("gpt-4o-mini", e_japan, threshold=0.40)
     assert loose_match is not None
     assert loose_match["response"]["content"] == "Paris"
+
+
+@pytest.mark.asyncio
+async def test_report_download_reconstructs_from_db_when_disk_file_missing(test_client: AsyncClient):
+    from pathlib import Path
+
+    tok = await test_client.post("/api/v1/tokens/run", json={"model": "gpt-4o-mini"})
+    assert tok.status_code == 200
+
+    reports_res = await test_client.get("/api/v1/reports")
+    assert reports_res.status_code == 200
+    token_csv = next(r for r in reports_res.json()["reports"] if r["report_type"] == "token_csv")
+
+    # Simulate ephemeral serverless /tmp cleanup by removing the file from disk
+    Path(token_csv["file_path"]).unlink(missing_ok=True)
+    assert not Path(token_csv["file_path"]).exists()
+
+    dl = await test_client.get(f"/api/v1/reports/{token_csv['id']}/download")
+    assert dl.status_code == 200
+    assert "prompt_label,model_name,predicted_tokens" in dl.text
+    assert "01_short_greeting" in dl.text
