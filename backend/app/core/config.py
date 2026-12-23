@@ -1,8 +1,10 @@
 """Application configuration backed by environment variables."""
 
 from functools import lru_cache
+import os
 from pathlib import Path
 from typing import List
+from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
@@ -10,6 +12,41 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 BACKEND_ROOT = Path(__file__).resolve().parents[2]
 PROJECT_ROOT = BACKEND_ROOT.parent
+IS_VERCEL = bool(os.getenv("VERCEL"))
+WRITABLE_ROOT = Path("/tmp") if IS_VERCEL else PROJECT_ROOT
+DEFAULT_SQLITE_PATH = (WRITABLE_ROOT / "platform.db").as_posix()
+
+
+def _normalize_async_pg_url(raw_url: str) -> tuple[str, bool]:
+    """
+    Convert postgres:// or postgresql:// URLs (e.g., Neon/Vercel Postgres) to
+    postgresql+asyncpg:// and strip libpq-only query params (sslmode/channel_binding).
+    Returns (normalized_url, ssl_required).
+    """
+    url = raw_url.strip()
+    if url.startswith("sqlite"):
+        return url, False
+    ssl_required = False
+    if url.startswith("postgres://"):
+        url = "postgresql+asyncpg://" + url[len("postgres://") :]
+    elif url.startswith("postgresql://") and "+asyncpg" not in url.split("://", 1)[0]:
+        url = "postgresql+asyncpg://" + url[len("postgresql://") :]
+
+    parts = urlsplit(url)
+    query_pairs = parse_qsl(parts.query, keep_blank_values=True)
+    kept_pairs: list[tuple[str, str]] = []
+    for k, v in query_pairs:
+        kl = k.lower()
+        if kl == "sslmode":
+            if v.lower() in {"require", "verify-ca", "verify-full"}:
+                ssl_required = True
+            continue
+        if kl == "channel_binding":
+            continue
+        kept_pairs.append((k, v))
+
+    clean_url = urlunsplit((parts.scheme, parts.netloc, parts.path, urlencode(kept_pairs), parts.fragment))
+    return clean_url, ssl_required
 
 
 class Settings(BaseSettings):
@@ -23,12 +60,27 @@ class Settings(BaseSettings):
 
     # Database & Cache
     database_url: str = Field(
-        default=f"sqlite+aiosqlite:///{(BACKEND_ROOT / 'platform.db').as_posix()}"
+        default_factory=lambda: (
+            os.getenv("DATABASE_URL")
+            or os.getenv("POSTGRES_URL")
+            or f"sqlite+aiosqlite:///{DEFAULT_SQLITE_PATH}"
+        )
     )
     sync_database_url: str = Field(
-        default=f"sqlite:///{(BACKEND_ROOT / 'platform.db').as_posix()}"
+        default_factory=lambda: (
+            os.getenv("SYNC_DATABASE_URL")
+            or os.getenv("DATABASE_URL_UNPOOLED")
+            or os.getenv("POSTGRES_URL_NON_POOLING")
+            or f"sqlite:///{DEFAULT_SQLITE_PATH}"
+        )
     )
-    redis_url: str = Field(default="redis://localhost:6379/0")
+    redis_url: str = Field(
+        default_factory=lambda: (
+            os.getenv("REDIS_URL")
+            or os.getenv("KV_URL")
+            or "redis://localhost:6379/0"
+        )
+    )
 
     # LLM Provider
     openai_api_key: str = Field(default="")
@@ -65,9 +117,23 @@ class Settings(BaseSettings):
     refresh_token_expire_days: int = Field(default=7)
     default_register_role: str = Field(default="viewer")
 
-    # Artifact paths
-    traces_dir: Path = Field(default=PROJECT_ROOT / "traces")
-    reports_dir: Path = Field(default=PROJECT_ROOT / "reports")
+    # Optional env-driven bootstrap admin (no hardcoded prod passwords)
+    seed_admin_email: str = Field(default="")
+    seed_admin_password: str = Field(default="")
+
+    # Artifact paths (use /tmp on Vercel read-only serverless filesystem)
+    traces_dir: Path = Field(default_factory=lambda: WRITABLE_ROOT / "traces")
+    reports_dir: Path = Field(default_factory=lambda: WRITABLE_ROOT / "reports")
+
+    @property
+    def async_database_url(self) -> str:
+        url, _ = _normalize_async_pg_url(self.database_url)
+        return url
+
+    @property
+    def database_ssl_required(self) -> bool:
+        _, ssl_req = _normalize_async_pg_url(self.database_url)
+        return ssl_req
 
     @property
     def cors_origin_list(self) -> List[str]:
