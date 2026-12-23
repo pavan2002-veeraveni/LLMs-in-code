@@ -5,6 +5,30 @@ import { useAuth } from "../context/AuthContext";
 import { extractErrorMessage } from "../services/api";
 import { ErrorBanner } from "../components/common/StatusStates";
 
+const DEMO_ACCOUNTS = [
+  {
+    role: "Admin",
+    badgeClass: "bg-indigo-500/20 text-indigo-300",
+    email: "admin@platform.local",
+    password: "Adm-eb_XjFt8wlxmogRA!",
+    access: "Full access + RBAC & Audit Logs",
+  },
+  {
+    role: "Engineer",
+    badgeClass: "bg-emerald-500/20 text-emerald-300",
+    email: "engineer@platform.local",
+    password: "EngineerPass123!",
+    access: "Run experiments, agents & reports",
+  },
+  {
+    role: "Viewer",
+    badgeClass: "bg-amber-500/20 text-amber-300",
+    email: "viewer@platform.local",
+    password: "ViewerPass123!",
+    access: "Read-only dashboards & reports",
+  },
+];
+
 export function Login() {
   const { login } = useAuth();
   const navigate = useNavigate();
@@ -28,6 +52,12 @@ export function Login() {
     } finally {
       setSubmitting(false);
     }
+  };
+
+  const applyDemo = (demoEmail: string, demoPassword: string) => {
+    setEmail(demoEmail);
+    setPassword(demoPassword);
+    setError(null);
   };
 
   return (
@@ -89,16 +119,44 @@ export function Login() {
           </button>
         </form>
 
-        {import.meta.env.DEV && (
-          <div className="mt-5 rounded-lg border border-slate-800 bg-slate-950/70 p-3 text-[11px] text-slate-400">
-            <div className="font-semibold text-slate-300">Local Development Seeded Accounts:</div>
-            <div className="mt-1 space-y-0.5 font-mono">
-              <div>admin@platform.local / AdminPass123!</div>
-              <div>engineer@platform.local / EngineerPass123!</div>
-              <div>viewer@platform.local / ViewerPass123!</div>
-            </div>
+        <div className="mt-6 rounded-xl border border-slate-800 bg-slate-950/70 p-4">
+          <div className="mb-2.5 flex items-center justify-between">
+            <span className="text-xs font-semibold text-slate-200">Demo Assessment Accounts</span>
+            <span className="text-[10px] text-slate-400">Click Use to autofill</span>
           </div>
-        )}
+          <div className="space-y-2">
+            {DEMO_ACCOUNTS.map((acc) => (
+              <div
+                key={acc.email}
+                className="flex items-center justify-between gap-2 rounded-lg border border-slate-800/80 bg-slate-900/60 px-3 py-2"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span
+                      className={`rounded px-1.5 py-0.5 text-[10px] font-semibold uppercase ${acc.badgeClass}`}
+                    >
+                      {acc.role}
+                    </span>
+                    <span className="truncate text-[10px] text-slate-400">{acc.access}</span>
+                  </div>
+                  <div className="mt-1 truncate font-mono text-[11px] text-slate-200">
+                    {acc.email}
+                  </div>
+                  <div className="truncate font-mono text-[10px] text-slate-400">
+                    {acc.password}
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => applyDemo(acc.email, acc.password)}
+                  className="shrink-0 rounded-md border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-200 transition hover:bg-indigo-600 hover:text-white"
+                >
+                  Use
+                </button>
+              </div>
+            ))}
+          </div>
+        </div>
 
         <p className="mt-5 text-center text-xs text-slate-400">
           Need an account?{" "}
